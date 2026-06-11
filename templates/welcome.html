@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MovieFlix</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<script>
+
+setTimeout(function(){
+
+    let flash =
+    document.getElementById(
+        "flash-message"
+    );
+
+    if(flash){
+
+        flash.style.opacity = "0";
+
+        setTimeout(function(){
+
+            flash.remove();
+
+        },500);
+
+    }
+
+},1000);
+
+</script>
+
+<body>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div id="flash-message"
+                 class="success-message">
+
+                {{ message }}
+
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+
+            MovieFlix
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/login" class="btn">
+
+                Login
+
+            </a>
+
+            <a href="/register" class="btn">
+
+                Register
+
+            </a>
+
+            <a href="/admin_login" class="btn">
+
+                Admin Panel
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Unlimited Movies,
+                Recommendations &
+                Entertainment
+
+            </h1>
+
+            <p>
+
+                AI Powered Movie Recommendation System
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/login"
+                   class="btn">
+
+                    Get Started
+
+                </a>
+
+                <a href="/register"
+                   class="btn">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Panel</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='style.css') }}">
+
+</head>
+
+<!-- ADMIN LOGOUT MODAL -->
+
+<div id="adminLogoutModal"
+class="logout-modal">
+
+    <div class="logout-box">
+
+        <h2>
+
+            Admin Logout
+
+        </h2>
+
+        <p>
+
+            Are you sure you want to logout?
+
+        </p>
+
+        <div class="logout-buttons">
+
+            <a href="/admin_logout"
+            class="btn">
+
+                Yes
+
+            </a>
+
+            <button
+            onclick="closeAdminLogoutModal()"
+            class="btn cancel-btn">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openAdminLogoutModal(){
+
+    document.getElementById(
+        "adminLogoutModal"
+    ).style.display="flex";
+
+}
+
+function closeAdminLogoutModal(){
+
+    document.getElementById(
+        "adminLogoutModal"
+    ).style.display="none";
+
+}
+
+</script>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+
+MovieFlix Admin
+
+</div>
+
+<div class="nav-links">
+
+<a href="#"
+onclick="openAdminLogoutModal()">
+
+    Logout
+
+</a>
+
+</div>
+
+</div>
+
+<div class="movies-container">
+
+<h1>Users</h1>
+
+<table border="1"
+width="100%">
+
+<tr>
+
+<th>ID</th>
+
+<th>Username</th>
+
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{ user.id }}</td>
+
+<td>{{ user.username }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h1>Watchlists</h1>
+
+<table border="1"
+width="100%">
+
+<tr>
+
+<th>User</th>
+
+<th>Movie</th>
+
+</tr>
+
+{% for movie in watchlists %}
+
+<tr>
+
+<td>{{ movie.username }}</td>
+
+<td>{{ movie.movie_title }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

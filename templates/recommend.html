@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Movie Recommendations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<script>
+
+function addWatchlist(movieName){
+
+    fetch('/add_watchlist/' + encodeURIComponent(movieName))
+
+    .then(res => res.text())
+
+    .then(data => {
+
+        if(data === "added"){
+            showToast("Movie Added To Watchlist ❤️");
+        }
+
+        else if(data === "exists"){
+            showToast("Movie Already In Watchlist");
+        }
+
+        else if(data === "login_required"){
+            window.location.href = "/login";
+        }
+
+    });
+
+}
+
+function showToast(message){
+
+    let toast = document.createElement("div");
+
+    toast.innerText = message;
+
+    toast.className = "flash-message";
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 2500);
+
+}
+
+</script>
+
+<body>
+
+<!-- LOAD SAVED THEME -->
+
+<script>
+
+if(localStorage.getItem("theme")==="light"){
+
+    document.body.classList.add("light-mode");
+
+}
+else{
+
+    document.body.classList.add("dark-mode");
+
+}
+
+</script>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        MovieFlix
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/home">
+
+            Home
+
+        </a>
+
+        <a href="/watchlist">
+
+            Watchlist ❤️
+
+        </a>
+
+        <button id="themeToggle"
+                class="theme-btn">
+
+            ☀️ Light Mode
+
+        </button>
+
+        <a href="#"
+           onclick="openLogoutModal()">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- RECOMMENDATIONS -->
+
+<div class="movies-container">
+
+    <h1>
+
+        Movies Similar To
+
+        <span style="color:red">
+
+            {{ movie_name }}
+
+        </span>
+
+    </h1>
+
+    <div class="movies-grid">
+
+        {% for movie in recommendations %}
+
+        <div class="movie-card">
+
+            <img src="{{ url_for(
+                'static',
+                filename='posters/movie.jpg'
+            ) }}">
+
+            <div class="movie-info">
+
+                <h3>
+
+                    {{ movie }}
+
+                </h3>
+
+                <div class="movie-buttons">
+
+                    <a href="/recommend/{{ movie }}"
+                       class="btn">
+
+                        More Like This
+
+                    </a>
+
+                    <button class="btn watch-btn"
+        onclick="addWatchlist('{{ movie }}')">
+
+    ❤️ Watchlist
+
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+
+<div id="logoutModal"
+class="logout-modal">
+
+    <div class="logout-box">
+
+        <h2>
+
+            Logout
+
+        </h2>
+
+        <p>
+
+            Are you sure you want to logout?
+
+        </p>
+
+        <div class="logout-buttons">
+
+            <a href="/logout"
+               class="btn">
+
+                Yes
+
+            </a>
+
+            <button
+            onclick="closeLogoutModal()"
+            class="btn cancel-btn">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openLogoutModal(){
+
+    document.getElementById(
+        "logoutModal"
+    ).style.display="flex";
+
+}
+
+function closeLogoutModal(){
+
+    document.getElementById(
+        "logoutModal"
+    ).style.display="none";
+
+}
+
+/* ===========================
+   DARK / LIGHT MODE
+=========================== */
+
+const body = document.body;
+
+const themeToggle =
+document.getElementById(
+    "themeToggle"
+);
+
+if(
+localStorage.getItem("theme")
+==="light"
+){
+
+    themeToggle.innerHTML =
+    "🌙 Dark Mode";
+
+}
+
+themeToggle.addEventListener(
+
+"click",
+
+function(){
+
+    if(
+    body.classList.contains(
+        "dark-mode"
+    )
+    ){
+
+        body.classList.remove(
+            "dark-mode"
+        );
+
+        body.classList.add(
+            "light-mode"
+        );
+
+        localStorage.setItem(
+            "theme",
+            "light"
+        );
+
+        themeToggle.innerHTML =
+        "🌙 Dark Mode";
+
+    }
+
+    else{
+
+        body.classList.remove(
+            "light-mode"
+        );
+
+        body.classList.add(
+            "dark-mode"
+        );
+
+        localStorage.setItem(
+            "theme",
+            "dark"
+        );
+
+        themeToggle.innerHTML =
+        "☀️ Light Mode";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
